@@ -21,7 +21,7 @@
 
 ## 🎯 Bu Proje Neden Var?
 
-`README.md` dosyasındaki **tüm Markdown rehberi web arayüzüne dönüştürüldü**. Amaç, içeriği tarayıcıda daha rahat okunur hale getirmek.
+`Projenin-Readme-Hali.md` dosyasındaki **tüm Markdown rehberi web arayüzüne dönüştürüldü**. Amaç, içeriği tarayıcıda daha rahat okunur hale getirmek.
 
 📄 Projeyi doğrudan MD dosyası üzerinden okumak isterseniz [Projenin-Readme-Hali.md](https://github.com/EnginArslan49/Markdown-Ogrenimi/blob/master/Projenin-Readme-Hali.md) bağlantısından ulaşabilirsiniz.
 
