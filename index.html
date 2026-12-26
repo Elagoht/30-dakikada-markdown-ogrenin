@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>30 Dakikada Markdown</title>
+
+    <meta name="claude:search" content="Türkçe ve İngilizce, açık ve koyu temalı bir Markdown kursu. Her derste örnek kodu değiştirip sonucu canlı görebilirsiniz. Markdown tutorial with live editor.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --card: #fff;
+            --ink: #17202e;
+            --mute: #586477;
+            --line: #d8dee8;
+            --acc: #2450c8;
+            --code: #eef2f9;
+
+            color-scheme: light;
+            box-sizing: border-box;
+            padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #10151f;
+                --card: #171e2b;
+                --ink: #e6ebf4;
+                --mute: #9da9bd;
+                --line: #2b3547;
+                --acc: #8aabff;
+                --code: #111824;
+
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #10151f;
+            --card: #171e2b;
+            --ink: #e6ebf4;
+            --mute: #9da9bd;
+            --line: #2b3547;
+            --acc: #8aabff;
+            --code: #111824;
+
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+        }
+
+        a {
+            color: var(--acc);
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 11;
+            background: var(--card);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 12px 4vw;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--card);
+            z-index: 12;
+        }
+
+        header b {
+            margin-right: auto;
+        }
+
+        button {
+            font: inherit;
+            font-size: 14px;
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: var(--acc);
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: auto;
+            padding: 0 4vw;
+            display: grid;
+            grid-template-columns: 200px minmax(0, 1fr);
+            gap: 48px;
+        }
+
+        .hero {
+            grid-column: 1 / -1;
+            padding: 56px 0 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 1.1;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 64ch;
+            color: var(--mute);
+        }
+
+        nav {
+            position: sticky;
+            top: 80px;
+            align-self: start;
+            display: flex;
+            flex-direction: column;
+            font-size: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--mute);
+            padding: 4px 0;
+        }
+
+        nav a:hover {
+            color: var(--acc);
+        }
+
+        section {
+            margin: 0 0 48px;
+        }
+
+        h2 {
+            margin: 0 0 4px;
+            font-size: 1.5rem;
+        }
+
+        .lab {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            border: 0;
+            border-right: 1px solid var(--line);
+            background: var(--code);
+            color: var(--ink);
+            font: 14px/1.6 "IBM Plex Mono", monospace;
+            padding: 16px;
+            resize: vertical;
+        }
+
+        .out {
+            padding: 4px 18px;
+            overflow: auto;
+            overflow-wrap: anywhere;
+        }
+
+        .out h1 {
+            font-size: 1.8rem;
+        }
+
+        .out h1,
+        .out h2,
+        .out h3 {
+            margin: 10px 0;
+        }
+
+        .out pre,
+        .out code {
+            background: var(--code);
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 14px;
+        }
+
+        .out pre {
+            padding: 12px;
+            overflow: auto;
+        }
+
+        .out blockquote {
+            margin: 12px 0;
+            padding-left: 14px;
+            border-left: 3px solid var(--acc);
+            color: var(--mute);
+        }
+
+        .out table {
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+
+        .out th,
+        .out td {
+            border: 1px solid var(--line);
+            padding: 5px 14px;
+        }
+
+        .out img {
+            max-width: 100%;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 4vw;
+            text-align: center;
+            color: var(--mute);
+            font-size: 14px;
+        }
+
+        @media (max-width: 760px) {
+            .wrap {
+                display: block;
+            }
+
+            nav {
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0 16px;
+                margin: 16px 0 32px;
+            }
+
+            .lab {
+                grid-template-columns: 1fr;
+            }
+
+            textarea {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <b>Markdown 30′</b>
+        <button id="lang"></button>
+        <button id="theme"></button>
+    </header>
+
+    <div class="wrap">
+
+        <div class="hero">
+            <h1 id="h"></h1>
+            <p id="intro"></p>
+            <p id="hint"></p>
+        </div>
+
+        <nav id="nav"></nav>
+
+        <main id="main"></main>
+
+    </div>
+
+    <footer id="foot"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+
+    <script>
+        const UI = {
+            tr: {
+                lang: "English",
+                dark: "Koyu tema",
+                light: "Açık tema",
+                h: "Markdown’ı 30 dakikada öğrenin",
+                intro: "Markdown, düz metni birkaç basit işaretle biçimlendirmenizi sağlayan bir işaretleme dilidir. GitHub README dosyaları, blog yazıları ve ders notları için idealdir.",
+                hint: "Her derste soldaki metni değiştirin, sonucu sağda anında görün.",
+                src: "Konu akışı şu kaynağa dayanır:",
+                video: "Kaynağın video anlatımı",
+                dev: "Geliştirici",
+                edit: "Markdown kodu"
+            },
+
+            en: {
+                lang: "Türkçe",
+                dark: "Dark theme",
+                light: "Light theme",
+                h: "Learn Markdown in 30 minutes",
+                intro: "Markdown is a markup language that formats plain text with a few simple symbols. It is ideal for GitHub README files, blog posts and study notes.",
+                hint: "In each lesson, edit the text on the left and see the result on the right.",
+                src: "The topic outline is based on:",
+                video: "Video lesson from the source (Turkish)",
+                dev: "Developer",
+                edit: "Markdown code"
+            }
+        };
+
+        const img = "![Logo](data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' rx='8' fill='%232450c8'/%3E%3Ctext x='38' y='39' font-size='26' fill='white'%3EM%E2%86%93%3C/text%3E%3C/svg%3E)";
+
+        // [id, TR title, TR text, TR code, EN title, EN text, EN code]
+        const L = [
+
+            [
+                "style",
+                "Yazı biçimleri",
+                "Yıldız veya alt çizgi ile vurgu yapın. Altı çizili ve renkli fon için HTML kullanın.",
+                "**Kalın**, *italik*, ***ikisi birden***\n\n~~Üstü çizili~~\n\n<u>Altı çizili</u> ve <mark>işaretli</mark>",
+                "Text styles",
+                "Use asterisks or underscores for emphasis. Use HTML for underline and highlight.",
+                "**Bold**, *italic*, ***both***\n\n~~Strikethrough~~\n\n<u>Underline</u> and <mark>highlight</mark>"
+            ],
+
+            [
+                "head",
+                "Başlıklar",
+                "1 ile 6 arasında # koyun ve ardından bir boşluk bırakın.",
+                "# Ana başlık\n## Alt başlık\n### Üçüncü düzey",
+                "Headings",
+                "Type 1 to 6 # signs, followed by a space.",
+                "# Main title\n## Subtitle\n### Third level"
+            ],
+
+            [
+                "para",
+                "Paragraflar",
+                "Yeni paragraf için boş bir satır bırakın. Tek satır sonu genellikle aynı paragrafı sürdürür.",
+                "Bu satır\nburada devam eder.\n\nBu ise yeni bir paragraf.",
+                "Paragraphs",
+                "Leave a blank line to start a new paragraph. A single line break usually continues the same one.",
+                "This line\ncontinues here.\n\nThis is a new paragraph."
+            ],
+
+            [
+                "list",
+                "Listeler",
+                "Sıralı liste sayı ve nokta, sırasız liste -, * veya + ile yazılır. Alt öğeler için 4 boşluk bırakın.",
+                "1. Kur\n1. Yaz\n1. Yayınla\n\n- Meyve\n    - Elma\n    - Armut",
+                "Lists",
+                "Ordered lists use a number and a dot; unordered ones use -, * or +. Indent 4 spaces to nest.",
+                "1. Install\n1. Write\n1. Publish\n\n- Fruit\n    - Apple\n    - Pear"
+            ],
+
+            [
+                "code",
+                "Kod blokları",
+                "Satır içi kod için tek, blok için üç ters tırnak kullanın. Türkçe Q klavyede: AltGr + virgül.",
+                "Komut: `git status`\n\n```js\nconsole.log(\"Merhaba!\");\n```",
+                "Code",
+                "Use one backtick for inline code and three for a block.",
+                "Command: `git status`\n\n```js\nconsole.log(\"Hello!\");\n```"
+            ],
+
+            [
+                "hr",
+                "Yatay ayraç",
+                "Boş bir satırdan sonra --- veya *** yazın.",
+                "Birinci bölüm\n\n---\n\nİkinci bölüm",
+                "Horizontal rule",
+                "Type --- or *** after a blank line.",
+                "Part one\n\n---\n\nPart two"
+            ],
+
+            [
+                "link",
+                "Bağlantı ve resim",
+                "Bağlantı [metin](adres) biçimindedir. Resimde başa ! eklenir.",
+                "[GitHub](https://github.com)\n\n<https://github.com>\n\n" + img,
+                "Links and images",
+                "A link is [text](address). An image adds ! in front.",
+                "[GitHub](https://github.com)\n\n<https://github.com>\n\n" + img
+            ],
+
+            [
+                "quote",
+                "Alıntılar",
+                "Satırın başına > koyun.",
+                "> Sade yazın.\n> Net olsun.\n>\n> > İç içe alıntı",
+                "Quotes",
+                "Start the line with >.",
+                "> Write simply.\n> Be clear.\n>\n> > Nested quote"
+            ],
+
+            [
+                "table",
+                "Tablolar",
+                "Hücreleri | ile ayırın. İki nokta hizalamayı belirler.",
+                "| Ürün | Adet | Fiyat |\n|:-----|:----:|------:|\n| Kalem | 3 | 45 |\n| Defter | 1 | 60 |",
+                "Tables",
+                "Separate cells with |. Colons set the alignment.",
+                "| Item | Qty | Price |\n|:-----|:---:|------:|\n| Pen | 3 | 45 |\n| Notebook | 1 | 60 |"
+            ],
+
+            [
+                "ext",
+                "Ek özellikler",
+                "Görev listesi, emoji ve alt/üst yazı desteği platforma göre değişir. Dipnot ([^1]) ve tanım listeleri bu önizlemede işlenmez.",
+                "- [x] Dersi oku\n- [ ] Pratik yap\n\nH<sub>2</sub>O ve 1<sup>inci</sup> 🚀",
+                "Extras",
+                "Task lists, emoji and sub/superscript support varies by platform. Footnotes ([^1]) and definition lists are not rendered in this preview.",
+                "- [x] Read the lesson\n- [ ] Practise\n\nH<sub>2</sub>O and 1<sup>st</sup> 🚀"
+            ],
+
+            [
+                "html",
+                "Markdown yetmediğinde",
+                "Birçok işleyici HTML etiketlerine izin verir. Örneğin hücre birleştirmek için:",
+                "<table>\n<tr><th colspan=\"2\">Toplam</th></tr>\n<tr><td>Kitap</td><td>120</td></tr>\n</table>",
+                "When Markdown is not enough",
+                "Many renderers accept HTML tags, for example to merge cells:",
+                "<table>\n<tr><th colspan=\"2\">Total</th></tr>\n<tr><td>Books</td><td>120</td></tr>\n</table>"
+            ]
+
+        ];
+
+        const $ = id => document.getElementById(id);
+        const root = document.documentElement;
+
+        const get = k => {
+            try {
+                return localStorage.getItem(k);
+            } catch (e) {
+                return null;
+            }
+        };
+
+        const set = (k, v) => {
+            try {
+                localStorage.setItem(k, v);
+            } catch (e) {}
+        };
+
+        let lang = get("lang") === "en" ? "en" : "tr";
+
+        const drafts = {};
+
+        const isDark = () =>
+            root.dataset.theme
+                ? root.dataset.theme === "dark"
+                : matchMedia("(prefers-color-scheme:dark)").matches;
+
+        const themeLabel = () =>
+            $("theme").textContent = UI[lang][isDark() ? "light" : "dark"];
+
+        function render() {
+            const t = UI[lang];
+            const o = lang === "tr" ? 1 : 4;
+
+            root.lang = lang;
+
+            $("lang").textContent = t.lang;
+            themeLabel();
+
+            for (const k of ["h", "intro", "hint"]) {
+                $(k).textContent = t[k];
+            }
+
+            $("nav").textContent = "";
+            $("main").textContent = "";
+
+            for (const l of L) {
+                const a = document.createElement("a");
+
+                a.href = "#" + l[0];
+                a.textContent = l[o];
+
+                $("nav").append(a);
+
+                const s = document.createElement("section");
+                s.id = l[0];
+
+                s.innerHTML = `
+                    <h2></h2>
+                    <p></p>
+                    <div class="lab">
+                        <textarea spellcheck="false"></textarea>
+                        <div class="out"></div>
+                    </div>
+                `;
+
+                s.querySelector("h2").textContent = l[o];
+                s.querySelector("p").textContent = l[o + 1];
+
+                const ta = s.querySelector("textarea");
+                const out = s.querySelector(".out");
+                const key = lang + l[0];
+
+                ta.value = drafts[key] ?? l[o + 2];
+
+                ta.setAttribute(
+                    "aria-label",
+                    l[o] + ": " + t.edit
+                );
+
+                const show = () => {
+                    if (window.marked) {
+                        out.innerHTML = marked.parse(ta.value);
+                    } else {
+                        out.textContent = ta.value;
+                    }
+                };
+
+                ta.oninput = () => {
+                    drafts[key] = ta.value;
+                    show();
+                };
+
+                show();
+
+                $("main").append(s);
+            }
+
+            // Geliştirici ve katkıda bulunan bilgileri
+            $("foot").innerHTML = `
+                <p>
+                    <strong>${t.dev}: Furkan Baytekin</strong>
+                </p>
+
+                <p>
+                    Katkıda Bulunan: <strong>Engin ARSLAN</strong>
+                </p>
+
+                <p>
+                    ${t.src}
+                    <a
+                        href="https://github.com/Elagoht/30-dakikada-markdown-ogrenin"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Elagoht / 30-dakikada-markdown-ogrenin
+                    </a>
+
+                    <br>
+
+                    <a
+                        href="https://www.youtube.com/watch?v=uRM54l1bQrk"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        ${t.video}
+                    </a>
+                </p>
+            `;
+        }
+
+        const saved = get("theme");
+
+        if (saved) {
+            root.dataset.theme = saved;
+        }
+
+        $("theme").onclick = () => {
+            root.dataset.theme = isDark() ? "light" : "dark";
+
+            set("theme", root.dataset.theme);
+
+            themeLabel();
+        };
+
+        $("lang").onclick = () => {
+            lang = lang === "tr" ? "en" : "tr";
+
+            set("lang", lang);
+
+            render();
+        };
+
+        render();
+    </script>
+
+</body>
+</html>
